@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { CloseIcon } from './Icons';
 import type { LoginCredentials, SignupCredentials } from '../types';
@@ -26,6 +26,18 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
     password: '',
     confirmPassword: '',
   });
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +113,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           {mode === 'login' ? (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label htmlFor="login-email" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="login-email" className="block text-sm font-medium text-black mb-1">
                   Email
                 </label>
                 <input
@@ -116,7 +128,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
               </div>
 
               <div>
-                <label htmlFor="login-password" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="login-password" className="block text-sm font-medium text-black mb-1">
                   Password
                 </label>
                 <input
@@ -141,7 +153,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           ) : (
             <form onSubmit={handleSignup} className="space-y-4">
               <div>
-                <label htmlFor="signup-name" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="signup-name" className="block text-sm font-medium text-black mb-1">
                   Full Name
                 </label>
                 <input
@@ -156,7 +168,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
               </div>
 
               <div>
-                <label htmlFor="signup-email" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="signup-email" className="block text-sm font-medium text-black mb-1">
                   Email
                 </label>
                 <input
@@ -171,7 +183,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
               </div>
 
               <div>
-                <label htmlFor="signup-password" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="signup-password" className="block text-sm font-medium text-black mb-1">
                   Password
                 </label>
                 <input
@@ -187,7 +199,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
               </div>
 
               <div>
-                <label htmlFor="signup-confirm-password" className="block text-sm font-medium text-gray-900 mb-1">
+                <label htmlFor="signup-confirm-password" className="block text-sm font-medium text-black mb-1">
                   Confirm Password
                 </label>
                 <input

@@ -71,13 +71,13 @@ const Header: React.FC = () => {
                   {showUserMenu && (
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
                       <div className="px-4 py-2 border-b border-gray-200">
-                        <p className="text-sm font-medium text-gray-900">{user?.name}</p>
-                        <p className="text-xs text-gray-500">{user?.email}</p>
+                        <p className="text-sm font-medium text-black">{user?.name}</p>
+                        <p className="text-xs text-gray-600">{user?.email}</p>
                         <p className="text-xs text-green-600 font-medium mt-1">🎉 10% Discount Active</p>
                       </div>
                       <NavLink
                         to="/profile"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="block px-4 py-2 text-sm text-black hover:bg-gray-100"
                         onClick={() => setShowUserMenu(false)}
                       >
                         My Profile
@@ -87,7 +87,7 @@ const Header: React.FC = () => {
                           logout();
                           setShowUserMenu(false);
                         }}
-                        className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="block w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-100"
                       >
                         Sign Out
                       </button>
